@@ -1,0 +1,374 @@
+{
+  "site": {
+    "brand": "Saraiva Company",
+    "labName": "English Lab",
+    "title": "Hub de Estudos de Inglês",
+    "subtitle": "Jogos, leitura e vídeos para praticar inglês direto no navegador.",
+    "suggestUrl": "#LINK-FORMULARIO-SUGESTAO",
+    "counterApiNamespace": "saraiva97-english-lab",
+    "counterApiKey": "visits"
+  },
+  "jogos": [
+    {
+      "nome": "Verbos Regulares e Irregulares",
+      "descricao": "Presente, passado e particípio de mais de 700 verbos com Forca, Quiz, Batalha contra CPU, Corrida e Tabela.",
+      "url": "https://saraiva97.github.io/verbos-regulares-e-irregulares-/",
+      "icone": "🔥",
+      "badges": [
+        "713 verbos",
+        "9 modos"
+      ]
+    },
+    {
+      "nome": "Phrasal Verbs",
+      "descricao": "Domine combinações essenciais no Presente, Passado e Particípio com filtros por ambiente e repetição espaçada.",
+      "url": "https://saraiva97.github.io/phrasal-verbs/",
+      "icone": "🚀",
+      "badges": [
+        "6 modos",
+        "PT ↔ EN"
+      ]
+    },
+    {
+      "nome": "Preposições (In, On, At & +)",
+      "descricao": "Pratique preposições em frases reais e contextos do dia a dia com Tabela, Quiz, V ou F, Completar e Alvo.",
+      "url": "https://saraiva97.github.io/preposicoes-in-on-at/",
+      "icone": "🎯",
+      "badges": [
+        "5 modos",
+        "Contextos"
+      ]
+    },
+    {
+      "nome": "Tempos Verbais em Inglês",
+      "descricao": "Treine estruturas, auxiliares e usos dos principais tempos verbais em inglês com desafios interativos.",
+      "url": "https://saraiva97.github.io/tempos-verbais-ingles/",
+      "icone": "⏳",
+      "badges": [
+        "Gramática",
+        "PT ↔ EN"
+      ]
+    },
+    {
+      "nome": "Palavras de Duplo Sentido",
+      "descricao": "Aprenda homônimos que mudam de classe (verbo, substantivo ou adjetivo) com Forca, V ou F, Relâmpago e Alvo.",
+      "url": "https://saraiva97.github.io/homonimos-ingles/",
+      "icone": "🎭",
+      "badges": [
+        "5 modos",
+        "Duplo Sentido"
+      ]
+    },
+    {
+      "nome": "Antônimos em Inglês",
+      "descricao": "Associe pares opostos por categoria em desafios rápidos de Forca, Tabela, Quiz, V ou F e Alvo de 8 segundos.",
+      "url": "https://saraiva97.github.io/antonimos-ingles/",
+      "icone": "🔄",
+      "badges": [
+        "5 modos",
+        "Pares Opostos"
+      ]
+    }
+  ],
+  "canais": [
+    {
+      "nome": "English Speaking 360",
+      "plataforma": "youtube",
+      "descricao": "Prática guiada de conversação, diálogos do dia a dia e expressões úteis para destravar a fala.",
+      "url": "https://youtube.com/@englishspeaking360",
+      "foto": "",
+      "icone": "🗣️",
+      "tag": "Conversação"
+    },
+    {
+      "nome": "Volka English",
+      "plataforma": "youtube",
+      "descricao": "Conteúdos voltados para compreensão auditiva, vocabulário prático e aprendizado natural.",
+      "url": "https://youtube.com/@volkaenglish",
+      "foto": "",
+      "icone": "🎧",
+      "tag": "Listening"
+    },
+    {
+      "nome": "NativeFlow",
+      "plataforma": "bilibili",
+      "descricao": "Vídeos e recortes focados em fluência natural e imersão em inglês no Bilibili.",
+      "url": "https://bili2233.cn/zssRnhw",
+      "foto": "",
+      "icone": "🌊",
+      "tag": "Fluência"
+    },
+    {
+      "nome": "MrBeast (Bilibili)",
+      "plataforma": "bilibili",
+      "descricao": "Desafios gigantes e entretenimento dinâmico com ritmo rápido e vocabulário atual.",
+      "url": "https://bili2233.cn/xtrdE5K",
+      "foto": "",
+      "icone": "⚡",
+      "tag": "Desafios"
+    },
+    {
+      "nome": "Jesse James West",
+      "plataforma": "youtube",
+      "descricao": "Vlogs, desafios e conversas espontâneas em inglês americano para treinar o ouvido no ritmo real.",
+      "url": "https://youtube.com/@jessejameswest",
+      "foto": "",
+      "icone": "💪",
+      "tag": "Vlogs (US)"
+    },
+    {
+      "nome": "Sidemen",
+      "plataforma": "youtube",
+      "descricao": "Desafios em grupo e humor espontâneo — excelente para se acostumar com gírias e sotaque britânico.",
+      "url": "https://youtube.com/@sidemen",
+      "foto": "",
+      "icone": "🇬🇧",
+      "tag": "Inglês UK"
+    },
+    {
+      "nome": "AMP",
+      "plataforma": "youtube",
+      "descricao": "Desafios e resenhas em grupo com inglês americano coloquial e gírias do dia a dia.",
+      "url": "https://youtube.com/@ampexclusive",
+      "foto": "",
+      "icone": "🔥",
+      "tag": "Gírias (US)"
+    },
+    {
+      "nome": "Jesser",
+      "plataforma": "youtube",
+      "descricao": "Basquete, desafios esportivos e entretenimento com vocabulário descontraído.",
+      "url": "https://youtube.com/@teamjesser",
+      "foto": "",
+      "icone": "🏀",
+      "tag": "Esportes"
+    },
+    {
+      "nome": "Poudii",
+      "plataforma": "youtube",
+      "descricao": "Humor, reações e histórias rápidas com inglês informal e expressivo.",
+      "url": "https://youtube.com/@poudii",
+      "foto": "",
+      "icone": "😂",
+      "tag": "Comédia"
+    },
+    {
+      "nome": "SMii7Y",
+      "plataforma": "youtube",
+      "descricao": "Gameplays engraçadas com conversas rápidas entre amigos — ótimo para treinar listening avançado.",
+      "url": "https://youtube.com/@smii7y",
+      "foto": "",
+      "icone": "🎮",
+      "tag": "Gaming"
+    },
+    {
+      "nome": "NDL",
+      "plataforma": "youtube",
+      "descricao": "Desafios criativos, pegadinhas e humor no estilo britânico com diálogos naturais.",
+      "url": "https://youtube.com/@ndl",
+      "foto": "",
+      "icone": "🎭",
+      "tag": "Humor UK"
+    },
+    {
+      "nome": "Awkward Puppets",
+      "plataforma": "youtube",
+      "descricao": "Esquetes curtas de humor com fantoches em diálogos rápidos e fáceis de acompanhar.",
+      "url": "https://youtube.com/@awkwardpuppets",
+      "foto": "",
+      "icone": "🧸",
+      "tag": "Esquetes"
+    },
+    {
+      "nome": "Jimmy Carr",
+      "plataforma": "youtube",
+      "descricao": "Stand-up britânico afiado com trocadilhos, duplo sentido e humor ácido.",
+      "url": "https://youtube.com/@jimmycarr",
+      "foto": "",
+      "icone": "🎤",
+      "tag": "Stand-up UK"
+    },
+    {
+      "nome": "Doctor Mike",
+      "plataforma": "youtube",
+      "descricao": "Saúde, reações a séries médicas e explicações claras com ótima dicção em inglês.",
+      "url": "https://youtube.com/@doctormike",
+      "foto": "",
+      "icone": "🩺",
+      "tag": "Saúde"
+    },
+    {
+      "nome": "MythBusters",
+      "plataforma": "youtube",
+      "descricao": "Experimentos práticos testando mitos — excelente para vocabulário técnico e narração clara.",
+      "url": "https://youtube.com/@mythbusterstvshow",
+      "foto": "",
+      "icone": "💥",
+      "tag": "Experimentos"
+    },
+    {
+      "nome": "Science Channel",
+      "plataforma": "youtube",
+      "descricao": "Documentários sobre espaço, engenharia e ciência com narração pausada e bem articulada.",
+      "url": "https://youtube.com/@sciencechannel",
+      "foto": "",
+      "icone": "🔬",
+      "tag": "Ciência"
+    },
+    {
+      "nome": "ABC News",
+      "plataforma": "youtube",
+      "descricao": "Noticiário americano com inglês jornalístico claro para acompanhar atualidades.",
+      "url": "https://youtube.com/@abcnews",
+      "foto": "",
+      "icone": "📰",
+      "tag": "Notícias US"
+    },
+    {
+      "nome": "TRT World",
+      "plataforma": "youtube",
+      "descricao": "Cobertura internacional, reportagens e entrevistas com diversos sotaques em inglês.",
+      "url": "https://youtube.com/@trtworld",
+      "foto": "",
+      "icone": "🌍",
+      "tag": "Mundo"
+    },
+    {
+      "nome": "CNA (Channel NewsAsia)",
+      "plataforma": "youtube",
+      "descricao": "Notícias globais e minidocumentários aprofundados com inglês formal e acessível.",
+      "url": "https://youtube.com/@channelnewsasia",
+      "foto": "",
+      "icone": "📡",
+      "tag": "Documentários"
+    },
+    {
+      "nome": "TalkTV",
+      "plataforma": "youtube",
+      "descricao": "Debates, opiniões e entrevistas ao vivo para treinar argumentação em inglês britânico.",
+      "url": "https://youtube.com/@talktv",
+      "foto": "",
+      "icone": "🎙️",
+      "tag": "Debates UK"
+    },
+    {
+      "nome": "Cartoon Cartoons",
+      "plataforma": "youtube",
+      "descricao": "Desenhos clássicos em inglês para absorver vocabulário, humor e pronúncia de forma leve.",
+      "url": "https://youtube.com/@cartooncartoons_official",
+      "foto": "",
+      "icone": "🎬",
+      "tag": "Desenhos"
+    },
+    {
+      "nome": "WB Kids",
+      "plataforma": "youtube",
+      "descricao": "Animações clássicas da Warner com falas expressivas e ótimo ritmo para memorizar frases.",
+      "url": "https://youtube.com/@wbkids",
+      "foto": "",
+      "icone": "🐰",
+      "tag": "Animações"
+    },
+    {
+      "nome": "Boomerang UK",
+      "plataforma": "youtube",
+      "descricao": "Desenhos animados clássicos com áudio limpo, ideais para imersão descontraída.",
+      "url": "https://youtube.com/@boomeranguk",
+      "foto": "",
+      "icone": "📺",
+      "tag": "Clássicos"
+    },
+    {
+      "nome": "Total Drama Official",
+      "plataforma": "youtube",
+      "descricao": "Animação estilo reality show cheia de diálogos cotidianos, sarcasmo e gírias jovens.",
+      "url": "https://youtube.com/@totaldramaofficial",
+      "foto": "",
+      "icone": "🏝️",
+      "tag": "Série Animada"
+    },
+    {
+      "nome": "Cartoon Network Videos",
+      "plataforma": "youtube",
+      "descricao": "Clipes e episódios de animações divertidas para variar o estudo no dia a dia.",
+      "url": "https://youtube.com/@brcartoonnetworkvideos",
+      "foto": "",
+      "icone": "✨",
+      "tag": "Desenhos"
+    }
+  ],
+  "livros": {
+    "nome": "Acervo de Livros em Inglês",
+    "descricao": "Acesse o site com livros adaptados por nível, contos e materiais de leitura para expandir seu vocabulário no contexto real.",
+    "url": "#LINK-DO-SEU-SITE-DE-LIVROS",
+    "icone": "📖",
+    "cta": "📚 Abrir Biblioteca",
+    "badges": [
+      "Níveis A1–C1",
+      "Leitura & PDF",
+      "Acervo Curado"
+    ]
+  },
+  "ferramentasApoio": [
+    {
+      "nome": "YouGlish",
+      "descricao": "Pronúncia em vídeos reais",
+      "url": "https://youglish.com/",
+      "icone": "🎬"
+    }
+  ],
+  "expressoesDoDia": [
+    {
+      "expr": "Figure out",
+      "pt": "Descobrir / Entender",
+      "ex": "I finally figured out how to use Present Perfect."
+    },
+    {
+      "expr": "Keep up with",
+      "pt": "Acompanhar o ritmo",
+      "ex": "Practice 15 minutes a day to keep up with your goals."
+    },
+    {
+      "expr": "Run out of",
+      "pt": "Ficar sem / Acabar",
+      "ex": "We ran out of coffee before the meeting."
+    },
+    {
+      "expr": "Look forward to",
+      "pt": "Estar ansioso por",
+      "ex": "I look forward to reading the next chapter."
+    },
+    {
+      "expr": "Catch on",
+      "pt": "Pegar o jeito",
+      "ex": "Phrasal verbs seem hard, but you will catch on fast."
+    },
+    {
+      "expr": "Turn out",
+      "pt": "Acabar resultando em",
+      "ex": "The test turned out to be easier than I expected."
+    }
+  ],
+  "comentariosIniciais": [
+    {
+      "name": "Lucas M.",
+      "badge": "🔥",
+      "text": "A Batalha contra CPU nos verbos vicia demais!"
+    },
+    {
+      "name": "Ana Clara",
+      "badge": "🚀",
+      "text": "Parei de confundir in, on e at treinando aqui."
+    },
+    {
+      "name": "Rafael S.",
+      "badge": "📚",
+      "text": "Jogos rápidos + leitura em inglês funciona muito."
+    },
+    {
+      "name": "Beatriz F.",
+      "badge": "⭐",
+      "text": "Palavras de Duplo Sentido abriu minha mente."
+    }
+  ]
+}

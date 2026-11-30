@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="all">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Lab — Saraiva Company</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #070913;
+            --bg-grad-top: #090c1a;
+            --bg-grad-bottom: #05070f;
+            --glow-1: rgba(245, 158, 11, 0.13);
+            --glow-2: rgba(251, 114, 153, 0.10);
+            --accent-1: #f59e0b;
+            --accent-2: #ea580c;
+            --accent-soft: rgba(245, 158, 11, 0.35);
+
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            --amber: #f59e0b;
+            --orange: #ea580c;
+            --yt-red: #ff1e1e;
+            --bili-pink: #fb7299;
+            --emerald: #10b981;
+            --teal: #0d9488;
+            --sky: #38bdf8;
+        }
+
+        /* TEMAS DINÂMICOS POR MÓDULO */
+        html[data-theme="games"] {
+            --bg-grad-top: #150e07;
+            --bg-grad-bottom: #07060a;
+            --glow-1: rgba(245, 158, 11, 0.24);
+            --glow-2: rgba(234, 88, 12, 0.18);
+            --accent-1: #f59e0b;
+            --accent-2: #ea580c;
+            --accent-soft: rgba(245, 158, 11, 0.45);
+        }
+
+        html[data-theme="videos"] {
+            --bg-grad-top: #1d0710;
+            --bg-grad-bottom: #0d060d;
+            --glow-1: rgba(255, 30, 30, 0.24);
+            --glow-2: rgba(251, 114, 153, 0.24);
+            --accent-1: #ff1e1e;
+            --accent-2: #fb7299;
+            --accent-soft: rgba(251, 114, 153, 0.45);
+        }
+
+        html[data-theme="library"] {
+            --bg-grad-top: #061814;
+            --bg-grad-bottom: #040b0c;
+            --glow-1: rgba(16, 185, 129, 0.24);
+            --glow-2: rgba(13, 148, 136, 0.18);
+            --accent-1: #10b981;
+            --accent-2: #0d9488;
+            --accent-soft: rgba(16, 185, 129, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .play-cta, .cat-btn, .module-kicker {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 16% 12%, var(--glow-1) 0%, transparent 45%),
+                radial-gradient(circle at 84% 84%, var(--glow-2) 0%, transparent 48%),
+                linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-bottom) 100%);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 38px 16px 40px 16px;
+            position: relative;
+            overflow-x: hidden;
+            transition: background 0.45s ease;
+        }
+
+        #rainCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ================= DOCK FIXO CANTO SUPERIOR DIREITO ================= */
+        .top-right-dock {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 234px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 30;
+        }
+
+        .dock-card {
+            background: linear-gradient(180deg, rgba(18, 22, 37, 0.92), rgba(10, 13, 24, 0.96));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* 1. Contador analógico compacto */
+        .analog-widget {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .analog-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--text-secondary);
+        }
+
+        .analog-top-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot-live {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseDot 2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.6; }
+        }
+
+        .flip-housing {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            background: #05070e;
+            padding: 5px 6px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+            perspective: 400px;
+        }
+
+        .flip-unit {
+            position: relative;
+            width: 24px;
+            height: 32px;
+            border-radius: 5px;
+            background: #0e1322;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: #f8fafc;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .flip-unit::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.88);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+            z-index: 5;
+        }
+
+        .flip-half {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            backface-visibility: hidden;
+        }
+
+        .flip-top {
+            top: 0;
+            align-items: flex-start;
+            background: linear-gradient(180deg, #1b2238 0%, #111626 100%);
+            line-height: 32px;
+        }
+
+        .flip-bottom {
+            bottom: 0;
+            align-items: flex-end;
+            background: linear-gradient(180deg, #0b0f1c 0%, #13192c 100%);
+            line-height: 32px;
+        }
+
+        .flip-flap-top { transform-origin: bottom center; z-index: 3; }
+        .flip-flap-bottom { transform-origin: top center; transform: rotateX(90deg); z-index: 4; }
+
+        .flip-unit.flipping .flip-flap-top { animation: flipTopDown 0.22s ease-in forwards; }
+        .flip-unit.flipping .flip-flap-bottom { animation: flipBottomDown 0.22s 0.22s ease-out forwards; }
+
+        @keyframes flipTopDown {
+            0% { transform: rotateX(0deg); filter: brightness(1); }
+            100% { transform: rotateX(-90deg); filter: brightness(0.45); }
+        }
+
+        @keyframes flipBottomDown {
+            0% { transform: rotateX(90deg); filter: brightness(0.5); }
+            100% { transform: rotateX(0deg); filter: brightness(1); }
+        }
+
+        .share-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .share-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.25;
+        }
+
+        .share-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 7px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .share-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: var(--accent-1);
+        }
+
+        /* 2. Carrossel vertical de comentários (1 por vez, de cima para baixo, sem sobreposição) */
+        .v-comments-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .v-comments-head span {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--text-muted);
+        }
+
+        .v-add-line-btn {
+            width: 100%;
+            margin-top: 7px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(255, 255, 255, 0.14);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .v-add-line-btn strong {
+            font-size: 14px;
+            line-height: 1;
+            color: var(--accent-1);
+        }
+
+        .v-add-line-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--accent-1);
+            color: #fff;
+        }
+
+        .v-carousel-viewport {
+            position: relative;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .v-comment-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+            pointer-events: none;
+        }
+
+        .v-comment-slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .v-comment-slide.exiting {
+            opacity: 0;
+            transform: translateY(100%);
+            transition: transform 0.42s ease-in, opacity 0.22s ease;
+        }
+
+        .v-comment-author {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .v-comment-text {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 3. Ferramentas de Apoio (logo abaixo dos comentários) */
+        .support-accordion-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+
+        .support-chevron {
+            color: var(--text-muted);
+            transition: transform 0.22s ease;
+            font-size: 12px;
+        }
+
+        .support-widget.open .support-chevron { transform: rotate(180deg); }
+
+        .support-list {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .support-widget.open .support-list { display: flex; }
+
+        .support-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 9px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            color: #fff;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .support-item:hover {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: var(--sky);
+        }
+
+        .support-item strong { display: block; font-size: 12.5px; }
+        .support-item span { display: block; font-size: 10.5px; color: var(--text-secondary); }
+
+        /* ================= CONTAINER PRINCIPAL ================= */
+        .container {
+            width: 100%;
+            max-width: 920px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ================= CABEÇALHO & FILTROS ================= */
+        .header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .brand-pill span {
+            color: var(--accent-1);
+            font-weight: 700;
+            transition: color 0.35s ease;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 15.5px;
+            max-width: 480px;
+            line-height: 1.45;
+            margin-bottom: 22px;
+        }
+
+        .category-switch {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: rgba(15, 19, 36, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            padding: 5px;
+            border-radius: 999px;
+            gap: 4px;
+        }
+
+        .cat-btn {
+            padding: 9px 19px;
+            border: none;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-secondary);
+            transition: all 0.25s ease;
+        }
+
+        .cat-btn:hover { color: #fff; }
+
+        .cat-btn.active[data-cat="all"] {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
+        .cat-btn.active[data-cat="games"] {
+            background: linear-gradient(135deg, var(--amber), var(--orange));
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.4);
+        }
+        .cat-btn.active[data-cat="videos"] {
+            background: linear-gradient(135deg, var(--yt-red), var(--bili-pink));
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(255, 30, 30, 0.42);
+        }
+        .cat-btn.active[data-cat="library"] {
+            background: linear-gradient(135deg, var(--emerald), var(--teal));
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ================= EXPRESSÃO DO DIA ================= */
+        .daily-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            background: rgba(15, 19, 36, 0.72);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 15px 20px;
+        }
+
+        .daily-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-1);
+            margin-bottom: 3px;
+            transition: color 0.35s ease;
+        }
+
+        .daily-expr {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .daily-expr span {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-left: 6px;
+        }
+
+        .daily-example {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .daily-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .daily-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-1);
+        }
+
+        /* ================= MÓDULOS SEPARADOS ================= */
+        .module-block {
+            border-radius: 26px;
+            padding: 24px;
+            backdrop-filter: blur(14px);
+            transition: border-color 0.35s ease, background 0.35s ease;
+        }
+
+        .module-games {
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 19, 36, 0.58) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.26);
+        }
+
+        .module-videos {
+            background: linear-gradient(135deg, rgba(255, 30, 30, 0.11) 0%, rgba(18, 12, 28, 0.72) 52%, rgba(251, 114, 153, 0.12) 100%);
+            border: 1px solid rgba(251, 114, 153, 0.34);
+        }
+
+        .module-library {
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(12, 22, 28, 0.62) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .module-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .module-games .module-kicker { color: #fbbf24; }
+        .module-videos .module-kicker {
+            background: linear-gradient(90deg, #ff3b3b, #fb7299);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .module-library .module-kicker { color: #34d399; }
+
+        .module-sub { font-size: 12.5px; color: var(--text-muted); }
+
+        /* ================= 1. GRID DE JOGOS ================= */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .game-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            background: linear-gradient(135deg, rgba(24, 30, 56, 0.88), rgba(13, 17, 34, 0.94));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            padding: 20px 22px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 14px 30px -15px rgba(0, 0, 0, 0.8);
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-3px);
+            border-color: #fbbf24;
+            box-shadow: 0 22px 42px -15px rgba(0, 0, 0, 0.9), 0 0 36px -16px rgba(245, 158, 11, 0.45);
+        }
+
+        .card-top { display: flex; align-items: flex-start; gap: 14px; }
+
+        .game-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--amber), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 18px rgba(234, 88, 12, 0.32);
+        }
+
+        .game-info h2 {
+            font-size: 17.5px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+            line-height: 1.25;
+        }
+
+        .game-info p {
+            font-size: 12.8px;
+            color: var(--text-secondary);
+            line-height: 1.48;
+        }
+
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 11px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .f-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+        }
+
+        .play-cta {
+            background: linear-gradient(135deg, var(--amber), var(--orange));
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
+            flex-shrink: 0;
+        }
+
+        /* ================= 2. CARROSSEL AUTOMÁTICO DE CANAIS (VELOCIDADE CONSTANTE) ================= */
+        .channel-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ch-filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ch-filter-btn:hover { color: #fff; }
+        .ch-filter-btn.active[data-plat="all"] {
+            background: linear-gradient(135deg, var(--yt-red), var(--bili-pink));
+            border-color: transparent;
+            color: #fff;
+        }
+        .ch-filter-btn.active[data-plat="youtube"] {
+            background: var(--yt-red);
+            border-color: transparent;
+            color: #fff;
+        }
+        .ch-filter-btn.active[data-plat="bilibili"] {
+            background: var(--bili-pink);
+            border-color: transparent;
+            color: #160912;
+        }
+
+        .channels-marquee-wrap {
+            position: relative;
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            padding: 6px 0;
+        }
+
+        .channels-marquee-track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            animation-name: channelsScroll;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-duration: 60s;
+            will-change: transform;
+        }
+
+        .channels-marquee-wrap:hover .channels-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes channelsScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .channel-slide-card {
+            width: 265px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(16, 13, 26, 0.9);
+            border-radius: 18px;
+            padding: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .channel-slide-card.yt {
+            border: 1px solid rgba(255, 30, 30, 0.34);
+        }
+        .channel-slide-card.yt:hover {
+            transform: translateY(-4px);
+            border-color: var(--yt-red);
+            box-shadow: 0 14px 28px -10px rgba(255, 30, 30, 0.4);
+        }
+
+        .channel-slide-card.bili {
+            border: 1px solid rgba(251, 114, 153, 0.38);
+        }
+        .channel-slide-card.bili:hover {
+            transform: translateY(-4px);
+            border-color: var(--bili-pink);
+            box-shadow: 0 14px 28px -10px rgba(251, 114, 153, 0.42);
+        }
+
+        .ch-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ch-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .channel-slide-card.yt .ch-avatar {
+            background: rgba(255, 30, 30, 0.16);
+            border: 2px solid var(--yt-red);
+        }
+        .channel-slide-card.bili .ch-avatar {
+            background: rgba(251, 114, 153, 0.16);
+            border: 2px solid var(--bili-pink);
+        }
+
+        .platform-pill {
+            display: inline-block;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 3px;
+        }
+
+        .platform-pill.yt { background: rgba(255, 30, 30, 0.2); color: #ff6b6b; }
+        .platform-pill.bili { background: rgba(251, 114, 153, 0.22); color: #fda4af; }
+
+        .channel-slide-card h3 {
+            font-size: 15px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .channel-slide-card p {
+            font-size: 12.2px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .ch-card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .channel-slide-card.yt .ch-go { color: #ff5c5c; }
+        .channel-slide-card.bili .ch-go { color: var(--bili-pink); }
+
+        .carousel-hint {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* ================= 3. MÓDULO LIVROS ================= */
+        .library-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(10, 18, 26, 0.94));
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            border-radius: 20px;
+            padding: 24px 26px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .library-card:hover {
+            transform: translateY(-3px);
+            border-color: #34d399;
+            box-shadow: 0 22px 44px -15px rgba(0, 0, 0, 0.9), 0 0 40px -16px rgba(16, 185, 129, 0.48);
+        }
+
+        .library-left { display: flex; align-items: center; gap: 18px; }
+
+        .library-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--emerald), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+            box-shadow: 0 10px 22px rgba(16, 185, 129, 0.35);
+        }
+
+        .library-card .play-cta {
+            background: linear-gradient(135deg, var(--emerald), var(--teal));
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+            padding: 12px 20px;
+            font-size: 13.5px;
+        }
+
+        /* ================= MODAL DE COMENTÁRIO ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 5, 12, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            width: 100%;
+            max-width: 400px;
+            background: #0f1428;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-box h3 { font-size: 18px; color: #fff; }
+
+        .modal-box input,
+        .modal-box textarea,
+        .modal-box select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .modal-box input:focus,
+        .modal-box textarea:focus { border-color: var(--accent-1); }
+
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border: none;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* ================= RODAPÉ ================= */
+        .app-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding-top: 6px;
+        }
+
+        .app-footer strong { color: var(--text-secondary); }
+
+        .suggest-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-1);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease;
+        }
+
+        .suggest-link:hover { border-color: var(--accent-1); }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 1380px) {
+            .top-right-dock {
+                position: static;
+                width: 100%;
+                max-width: 920px;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                margin-bottom: 18px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            body { padding-top: 20px; }
+            .top-right-dock { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+            .module-block { padding: 18px 16px; }
+            .games-grid { grid-template-columns: 1fr; }
+            .library-card,
+            .daily-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .library-left { flex-direction: column; align-items: flex-start; }
+            .library-card .play-cta,
+            .daily-btn { text-align: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="rainCanvas"></canvas>
+
+<!-- DOCK FIXO CANTO SUPERIOR DIREITO: CONTADOR + COMENTÁRIOS + FERRAMENTAS DE APOIO -->
+<aside class="top-right-dock" aria-label="Painel rápido">
+    <div class="dock-card analog-widget">
+        <div class="analog-top">
+            <div class="analog-top-left">
+                <span class="dot-live"></span>
+                <span>Acessos ao Lab</span>
+            </div>
+            <span id="counterModeTag" style="font-size: 9.5px; color: var(--text-muted);">LIVE</span>
+        </div>
+
+        <div class="flip-housing" id="flipClock" aria-label="Total de acessos"></div>
+
+        <div class="share-row">
+            <span class="share-hint">Curtiu? Compartilhe</span>
+            <button class="share-btn" id="shareBtn" onclick="shareSite()">↗ Enviar</button>
+        </div>
+    </div>
+
+    <div class="dock-card" id="commentsWidget">
+        <div class="v-comments-head">
+            <span>💬 Recados</span>
+        </div>
+        <div class="v-carousel-viewport" id="vCommentsViewport"></div>
+        <button class="v-add-line-btn" onclick="openCommentModal()">
+            <span>Deixe o seu</span>
+            <strong>+</strong>
+        </button>
+    </div>
+
+    <div class="dock-card support-widget" id="supportWidget">
+        <button class="support-accordion-btn" onclick="toggleSupport()">
+            <span>🛠️ Ferramentas de Apoio</span>
+            <span class="support-chevron">▾</span>
+        </button>
+        <div class="support-list" id="supportList"></div>
+    </div>
+</aside>
+
+<div class="container">
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="brand-pill" id="brandPill">🇧🇷 → 🇬🇧 <span>Saraiva Company</span> • English Lab</div>
+        <h1 id="siteTitle">Hub de Estudos de Inglês</h1>
+        <p id="siteSubtitle">Jogos, leitura e vídeos para praticar inglês direto no navegador.</p>
+
+        <div class="category-switch">
+            <button class="cat-btn active" data-cat="all" onclick="switchModule('all', this)">Todos</button>
+            <button class="cat-btn" data-cat="games" onclick="switchModule('games', this)">🎮 Jogos</button>
+            <button class="cat-btn" data-cat="videos" onclick="switchModule('videos', this)">📺 Canais</button>
+            <button class="cat-btn" data-cat="library" onclick="switchModule('library', this)">📚 Livros</button>
+        </div>
+    </header>
+
+    <!-- EXPRESSÃO DO DIA -->
+    <section class="daily-card">
+        <div>
+            <span class="daily-tag">✨ Expressão do Dia</span>
+            <div class="daily-expr" id="dailyExpr">Carregando...</div>
+            <div class="daily-example" id="dailyExample"></div>
+        </div>
+        <button class="daily-btn" onclick="nextDailyExpression()">🔄 Outra dica</button>
+    </section>
+
+    <!-- 1º MÓDULO (PRINCIPAL): JOGOS INTERATIVOS -->
+    <section class="module-block module-games" data-section="games">
+        <div class="module-header">
+            <div class="module-kicker">🎮 Módulo 1 • Jogos Interativos</div>
+            <div class="module-sub">Prática ativa de vocabulário e gramática</div>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+    </section>
+
+    <!-- 2º MÓDULO: CANAIS (YOUTUBE VERMELHO + BILIBILI ROSA) -->
+    <section class="module-block module-videos" data-section="videos">
+        <div class="module-header">
+            <div class="module-kicker">📺 Módulo 2 • Canais de Vídeo</div>
+            <div class="channel-controls">
+                <button class="ch-filter-btn active" data-plat="all" onclick="filterChannels('all', this)">Todos</button>
+                <button class="ch-filter-btn" data-plat="youtube" onclick="filterChannels('youtube', this)">YouTube</button>
+                <button class="ch-filter-btn" data-plat="bilibili" onclick="filterChannels('bilibili', this)">Bilibili</button>
+            </div>
+        </div>
+
+        <div class="channels-marquee-wrap">
+            <div class="channels-marquee-track" id="channelsTrack"></div>
+        </div>
+        <div class="carousel-hint">Passe o mouse para pausar o carrossel • Clique para abrir o canal</div>
+    </section>
+
+    <!-- 3º MÓDULO: BIBLIOTECA & LIVROS -->
+    <section class="module-block module-library" data-section="library">
+        <div class="module-header">
+            <div class="module-kicker">📚 Módulo 3 • Livros & Leitura</div>
+            <div class="module-sub">Materiais externos de leitura em inglês</div>
+        </div>
+        <div id="librarySlot"></div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="app-footer">
+        <a href="#LINK-FORMULARIO-SUGESTAO" id="suggestLink" target="_blank" rel="noopener" class="suggest-link">
+            💡 Sugerir jogo, canal ou livro
+        </a>
+        <div>© 2026 <strong>Saraiva Company</strong> • Todos os direitos reservados</div>
+    </footer>
+
+</div>
+
+<!-- MODAL DE COMENTÁRIO -->
+<div class="modal-backdrop" id="commentModal">
+    <div class="modal-box">
+        <h3>Deixar um recado</h3>
+        <input type="text" id="cName" placeholder="Seu nome ou apelido" maxlength="24">
+        <select id="cBadge">
+            <option value="🔥">🔥 Gostei dos jogos</option>
+            <option value="📺">📺 Curti os canais</option>
+            <option value="📚">📚 Dica de estudo</option>
+            <option value="⭐">⭐ Recomendação</option>
+        </select>
+        <textarea id="cText" rows="3" placeholder="Escreva sua mensagem..." maxlength="120"></textarea>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeCommentModal()">Cancelar</button>
+            <button class="btn-save" onclick="saveComment()">Publicar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ================= ESTADO GLOBAL E FALLBACK ================= */
+    const FALLBACK_DATA = {
+        site: {
+            brand: "Saraiva Company",
+            labName: "English Lab",
+            title: "Hub de Estudos de Inglês",
+            subtitle: "Jogos, leitura e vídeos para praticar inglês direto no navegador.",
+            suggestUrl: "#LINK-FORMULARIO-SUGESTAO",
+            counterApiNamespace: "saraiva97-english-lab",
+            counterApiKey: "visits"
+        },
+        jogos: [],
+        canais: [],
+        livros: {
+            nome: "Acervo de Livros em Inglês",
+            descricao: "Coloque o arquivo dados.json na mesma pasta do index.html para carregar todos os links.",
+            url: "#",
+            icone: "📖",
+            cta: "📚 Abrir Biblioteca",
+            badges: ["JSON Externo"]
+        },
+        ferramentasApoio: [
+            { nome: "YouGlish", descricao: "Pronúncia em vídeos reais", url: "https://youglish.com/", icone: "🎬" }
+        ],
+        expressoesDoDia: [
+            { expr: "Figure out", pt: "Descobrir / Entender", ex: "I finally figured out how to use Present Perfect." }
+        ],
+        comentariosIniciais: [
+            { name: "English Lab", badge: "🔥", text: "Publique junto com dados.json para exibir todo o conteúdo." }
+        ]
+    };
+
+    let APP_DATA = FALLBACK_DATA;
+    let activeTheme = 'all';
+    let activeChannelPlatform = 'all';
+    let dailyIdx = 0;
+
+    function escapeHtml(str = '') {
+        return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    /* ================= CARREGAMENTO DO dados.json ================= */
+    async function loadAppData() {
+        try {
+            const res = await fetch('dados.json?v=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('Falha ao carregar dados.json');
+            APP_DATA = await res.json();
+        } catch (err) {
+            console.warn('Usando fallback (se abriu direto do PC via file://, teste em servidor local ou GitHub Pages):', err);
+            APP_DATA = FALLBACK_DATA;
+        }
+        renderAll();
+    }
+
+    function renderAll() {
+        const s = APP_DATA.site || FALLBACK_DATA.site;
+        document.getElementById('brandPill').innerHTML = `🇧🇷 → 🇬🇧 <span>${escapeHtml(s.brand)}</span> • ${escapeHtml(s.labName)}`;
+        document.getElementById('siteTitle').textContent = s.title;
+        document.getElementById('siteSubtitle').textContent = s.subtitle;
+        document.getElementById('suggestLink').href = s.suggestUrl || '#';
+
+        renderGames();
+        renderChannels('all');
+        renderLibrary();
+        renderSupportTools();
+        initDailyExpression();
+        startCommentCarousel();
+        initFlipCounter(s.counterApiNamespace, s.counterApiKey);
+    }
+
+    /* ================= RENDERIZAÇÃO DOS MÓDULOS ================= */
+    function renderGames() {
+        const grid = document.getElementById('gamesGrid');
+        const list = APP_DATA.jogos || [];
+        grid.innerHTML = list.map(g => `
+            <a href="${escapeHtml(g.url)}" class="game-card">
+                <div class="card-top">
+                    <div class="game-icon">${escapeHtml(g.icone || '🎮')}</div>
+                    <div class="game-info">
+                        <h2>${escapeHtml(g.nome)}</h2>
+                        <p>${escapeHtml(g.descricao)}</p>
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <div class="badges">
+                        ${(g.badges || []).map(b => `<span class="f-badge">${escapeHtml(b)}</span>`).join('')}
+                    </div>
+                    <div class="play-cta">▶ Jogar</div>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    function renderChannels(platform = 'all') {
+        const track = document.getElementById('channelsTrack');
+        const all = APP_DATA.canais || [];
+        const filtered = platform === 'all' ? all : all.filter(c => c.plataforma === platform);
+
+        if (!filtered.length) {
+            track.innerHTML = '';
+            return;
+        }
+
+        const buildCards = (items) => items.map(c => {
+            const isYt = c.plataforma === 'youtube';
+            const cls = isYt ? 'yt' : 'bili';
+            const label = isYt ? 'YouTube' : 'Bilibili';
+            const avatarHtml = c.foto
+                ? `<img src="${escapeHtml(c.foto)}" alt="${escapeHtml(c.nome)}" class="ch-avatar">`
+                : `<div class="ch-avatar">${escapeHtml(c.icone || (isYt ? '▶️' : '📺'))}</div>`;
+
+            return `
+                <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener" class="channel-slide-card ${cls}">
+                    <div>
+                        <div class="ch-card-head">
+                            ${avatarHtml}
+                            <div>
+                                <span class="platform-pill ${cls}">${label}</span>
+                                <h3>${escapeHtml(c.nome)}</h3>
+                            </div>
+                        </div>
+                        <p style="margin-top: 10px;">${escapeHtml(c.descricao)}</p>
+                    </div>
+                    <div class="ch-card-foot">
+                        <span class="f-badge">${escapeHtml(c.tag || 'Vídeo')}</span>
+                        <span class="ch-go">Abrir canal ↗</span>
+                    </div>
+                </a>
+            `;
+        }).join('');
+
+        // Garante volume mínimo para loop contínuo sem espaços vazios
+        let repeated = [...filtered];
+        while (repeated.length < 4) repeated = repeated.concat(filtered);
+        const halfHtml = buildCards(repeated);
+
+        // Velocidade bem suave e constante independente da quantidade de canais
+        const SECONDS_PER_CARD = 13;
+        const durationSec = Math.max(44, Math.round(repeated.length * SECONDS_PER_CARD));
+
+        // Reinicia animação de forma limpa ao trocar de filtro
+        track.style.animation = 'none';
+        track.innerHTML = halfHtml + halfHtml;
+        void track.offsetWidth;
+        track.style.animation = `channelsScroll ${durationSec}s linear infinite`;
+    }
+
+    function filterChannels(plat, btn) {
+        activeChannelPlatform = plat;
+        document.querySelectorAll('.ch-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderChannels(plat);
+    }
+
+    function renderLibrary() {
+        const l = APP_DATA.livros;
+        if (!l) return;
+        document.getElementById('librarySlot').innerHTML = `
+            <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="library-card">
+                <div class="library-left">
+                    <div class="library-icon">${escapeHtml(l.icone || '📖')}</div>
+                    <div class="game-info">
+                        <h2>${escapeHtml(l.nome)}</h2>
+                        <p>${escapeHtml(l.descricao)}</p>
+                        <div class="badges" style="margin-top: 10px;">
+                            ${(l.badges || []).map(b => `<span class="f-badge">${escapeHtml(b)}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div class="play-cta">${escapeHtml(l.cta || '📚 Abrir Biblioteca')}</div>
+            </a>
+        `;
+    }
+
+    function renderSupportTools() {
+        const list = APP_DATA.ferramentasApoio || [];
+        document.getElementById('supportList').innerHTML = list.map(t => `
+            <a href="${escapeHtml(t.url)}" target="_blank" rel="noopener" class="support-item">
+                <span style="font-size: 18px;">${escapeHtml(t.icone || '🛠️')}</span>
+                <div>
+                    <strong>${escapeHtml(t.nome)}</strong>
+                    <span>${escapeHtml(t.descricao)}</span>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    /* ================= TROCA DE MÓDULO + TEMA GLOBAL ================= */
+    function switchModule(cat, btn) {
+        activeTheme = cat;
+        document.documentElement.setAttribute('data-theme', cat);
+
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('[data-section]').forEach(sec => {
+            sec.style.display = (cat === 'all' || sec.dataset.section === cat) ? 'block' : 'none';
+        });
+    }
+
+    function toggleSupport() {
+        document.getElementById('supportWidget').classList.toggle('open');
+    }
+
+    /* ================= EXPRESSÃO DO DIA ================= */
+    function initDailyExpression() {
+        const list = APP_DATA.expressoesDoDia || [];
+        if (!list.length) return;
+        dailyIdx = Math.floor(Date.now() / 86400000) % list.length;
+        renderDailyExpression();
+    }
+
+    function renderDailyExpression() {
+        const list = APP_DATA.expressoesDoDia || [];
+        if (!list.length) return;
+        const item = list[dailyIdx % list.length];
+        document.getElementById('dailyExpr').innerHTML = `${escapeHtml(item.expr)} <span>— ${escapeHtml(item.pt)}</span>`;
+        document.getElementById('dailyExample').textContent = `“${item.ex}”`;
+    }
+
+    function nextDailyExpression() {
+        const list = APP_DATA.expressoesDoDia || [];
+        if (!list.length) return;
+        dailyIdx = (dailyIdx + 1) % list.length;
+        renderDailyExpression();
+    }
+
+    /* ================= CONTADOR ANALÓGICO + COMPARTILHAR ================= */
+    let counterInitialized = false;
+    function initFlipCounter(namespace = 'saraiva97-english-lab', key = 'visits') {
+        if (counterInitialized) return;
+        counterInitialized = true;
+
+        const DIGITS = 6;
+        const clockEl = document.getElementById('flipClock');
+        const modeTag = document.getElementById('counterModeTag');
+        const units = [];
+
+        for (let i = 0; i < DIGITS; i++) {
+            const unit = document.createElement('div');
+            unit.className = 'flip-unit';
+            unit.dataset.val = '0';
+            unit.innerHTML = `
+                <div class="flip-half flip-top static-top">0</div>
+                <div class="flip-half flip-bottom static-bottom">0</div>
+                <div class="flip-half flip-top flip-flap-top">0</div>
+                <div class="flip-half flip-bottom flip-flap-bottom">0</div>
+            `;
+            clockEl.appendChild(unit);
+            units.push(unit);
+        }
+
+        function flipDigit(unit, nextVal) {
+            const currVal = unit.dataset.val;
+            if (currVal === nextVal) return;
+
+            const staticTop = unit.querySelector('.static-top');
+            const staticBottom = unit.querySelector('.static-bottom');
+            const flapTop = unit.querySelector('.flip-flap-top');
+            const flapBottom = unit.querySelector('.flip-flap-bottom');
+
+            staticTop.textContent = nextVal;
+            staticBottom.textContent = currVal;
+            flapTop.textContent = currVal;
+            flapBottom.textContent = nextVal;
+
+            unit.classList.remove('flipping');
+            void unit.offsetWidth;
+            unit.classList.add('flipping');
+
+            setTimeout(() => {
+                staticBottom.textContent = nextVal;
+                flapTop.textContent = nextVal;
+                unit.dataset.val = nextVal;
+                unit.classList.remove('flipping');
+            }, 460);
+        }
+
+        function animateToNumber(targetNum) {
+            const str = String(Math.max(0, targetNum)).padStart(DIGITS, '0').slice(-DIGITS);
+            str.split('').forEach((digit, idx) => {
+                setTimeout(() => flipDigit(units[idx], digit), idx * 95);
+            });
+        }
+
+        fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/up`)
+            .then(res => {
+                if (!res.ok) throw new Error();
+                return res.json();
+            })
+            .then(data => {
+                modeTag.textContent = 'GLOBAL';
+                setTimeout(() => animateToNumber(Number(data.count) || 1), 220);
+            })
+            .catch(() => {
+                const storageKey = 'saraiva_english_lab_visits';
+                const count = (Number(localStorage.getItem(storageKey)) || 0) + 1;
+                localStorage.setItem(storageKey, count);
+                modeTag.textContent = 'LOCAL';
+                setTimeout(() => animateToNumber(count), 220);
+            });
+    }
+
+    async function shareSite() {
+        const btn = document.getElementById('shareBtn');
+        const shareData = {
+            title: 'English Lab — Saraiva Company',
+            text: 'Jogos, leitura e vídeos para praticar inglês direto no navegador.',
+            url: window.location.href
+        };
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+                return;
+            }
+            await navigator.clipboard.writeText(window.location.href);
+            btn.textContent = '✓ Copiado';
+            setTimeout(() => btn.textContent = '↗ Enviar', 2000);
+        } catch {
+            btn.textContent = '↗ Enviar';
+        }
+    }
+
+    /* ================= CARROSSEL VERTICAL DE COMENTÁRIOS (SEM SOBREPOSIÇÃO) ================= */
+    const COMMENTS_KEY = 'saraiva_english_lab_comments';
+    let commentIdx = 0;
+    let commentTimer = null;
+    let isHoveringComments = false;
+    let isTransitioningComment = false;
+
+    function getComments() {
+        const saved = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]');
+        const initial = APP_DATA.comentariosIniciais || [];
+        return [...saved, ...initial];
+    }
+
+    function showCommentSlide(index, animateExit = true) {
+        const viewport = document.getElementById('vCommentsViewport');
+        const list = getComments();
+        if (!list.length) return;
+        const item = list[index % list.length];
+
+        // Remove imediatamente quaisquer slides antigos ou presos
+        if (!animateExit) {
+            viewport.innerHTML = '';
+        } else {
+            viewport.querySelectorAll('.v-comment-slide.exiting').forEach(el => el.remove());
+            const actives = viewport.querySelectorAll('.v-comment-slide.active');
+            actives.forEach(prev => {
+                prev.classList.remove('active');
+                prev.classList.add('exiting');
+                setTimeout(() => {
+                    if (prev.parentNode) prev.remove();
+                }, 460);
+            });
+            // Remove também qualquer slide órfão que não esteja saindo
+            viewport.querySelectorAll('.v-comment-slide:not(.exiting)').forEach(el => el.remove());
+        }
+
+        const slide = document.createElement('div');
+        slide.className = 'v-comment-slide';
+        slide.innerHTML = `
+            <div class="v-comment-author">
+                <span>${escapeHtml(item.name)}</span>
+                <span>${escapeHtml(item.badge || '💬')}</span>
+            </div>
+            <div class="v-comment-text">${escapeHtml(item.text)}</div>
+        `;
+        viewport.appendChild(slide);
+
+        isTransitioningComment = true;
+        // Força reflow para garantir a transição suave de cima para baixo
+        void slide.offsetHeight;
+        slide.classList.add('active');
+
+        setTimeout(() => {
+            isTransitioningComment = false;
+        }, 500);
+    }
+
+    function startCommentCarousel() {
+        if (commentTimer) clearInterval(commentTimer);
+        showCommentSlide(commentIdx, false);
+        commentTimer = setInterval(() => {
+            if (isHoveringComments || document.hidden || isTransitioningComment) return;
+            const list = getComments();
+            if (list.length <= 1) return;
+            commentIdx = (commentIdx + 1) % list.length;
+            showCommentSlide(commentIdx, true);
+        }, 4200);
+    }
+
+    // Garante limpeza ao retornar para a aba do navegador
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            showCommentSlide(commentIdx, false);
+        }
+    });
+
+    const commentsWidget = document.getElementById('commentsWidget');
+    commentsWidget.addEventListener('mouseenter', () => isHoveringComments = true);
+    commentsWidget.addEventListener('mouseleave', () => isHoveringComments = false);
+
+    function openCommentModal() { document.getElementById('commentModal').classList.add('open'); }
+    function closeCommentModal() { document.getElementById('commentModal').classList.remove('open'); }
+
+    function saveComment() {
+        const name = document.getElementById('cName').value.trim();
+        const text = document.getElementById('cText').value.trim();
+        const badge = document.getElementById('cBadge').value;
+        if (!name || !text) return;
+
+        const saved = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]');
+        saved.unshift({ name, badge, text });
+        localStorage.setItem(COMMENTS_KEY, JSON.stringify(saved));
+
+        document.getElementById('cName').value = '';
+        document.getElementById('cText').value = '';
+        closeCommentModal();
+
+        commentIdx = 0;
+        startCommentCarousel();
+    }
+
+    /* ================= CANVAS DE CHUVA ADAPTADO AO TEMA ================= */
+    (function () {
+        const canvas = document.getElementById('rainCanvas');
+        const ctx = canvas.getContext('2d');
+        const tokens = ['A', 'B', 'E', 'G', 'O', 'W', 'S', 'T', 'R', 'ED', 'EN', 'GO', 'DO', 'BE', 'IN', 'ON', 'AT'];
+        let width, height, rainDrops = [], letterDrops = [];
+
+        const themeColors = {
+            all:     { rain: '251, 191, 36',  letter: '251, 114, 153' },
+            games:   { rain: '251, 191, 36',  letter: '245, 158, 11' },
+            videos:  { rain: '255, 45, 45',   letter: '251, 114, 153' },
+            library: { rain: '52, 211, 153',  letter: '16, 185, 129' }
+        };
+
+        function createLetterDrop(randomY = false) {
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : -24,
+                speed: 0.4 + Math.random() * 0.75,
+                size: 11 + Math.floor(Math.random() * 4),
+                alpha: 0.05 + Math.random() * 0.08,
+                text: tokens[Math.floor(Math.random() * tokens.length)],
+                isAccent: Math.random() < 0.35
+            };
+        }
+
+        function initParticles() {
+            const rainCount = Math.min(Math.floor(width / 15), 90);
+            rainDrops = Array.from({ length: rainCount }, () => {
+                const depth = Math.random();
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    len: 10 + depth * 18,
+                    speed: 2.2 + depth * 4.2,
+                    opacity: 0.06 + depth * 0.13,
+                    warm: Math.random() < 0.28
+                };
+            });
+
+            const letterCount = Math.min(Math.floor(width / 32), 45);
+            letterDrops = Array.from({ length: letterCount }, () => createLetterDrop(true));
+        }
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            const palette = themeColors[activeTheme] || themeColors.all;
+
+            for (const d of rainDrops) {
+                ctx.beginPath();
+                ctx.moveTo(d.x, d.y);
+                ctx.lineTo(d.x - 1.2, d.y + d.len);
+                ctx.strokeStyle = d.warm
+                    ? `rgba(${palette.rain}, ${d.opacity})`
+                    : `rgba(148, 163, 184, ${d.opacity})`;
+                ctx.lineWidth = 1.1;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                d.y += d.speed;
+                d.x -= 0.35;
+
+                if (d.y > height) {
+                    d.y = -d.len;
+                    d.x = Math.random() * (width + 40);
+                }
+            }
+
+            for (let i = 0; i < letterDrops.length; i++) {
+                const l = letterDrops[i];
+                ctx.font = `600 ${l.size}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillStyle = l.isAccent
+                    ? `rgba(${palette.letter}, ${l.alpha * 1.45})`
+                    : `rgba(248, 250, 252, ${l.alpha})`;
+                ctx.fillText(l.text, l.x, l.y);
+
+                ctx.beginPath();
+                ctx.strokeStyle = l.isAccent
+                    ? `rgba(${palette.letter}, ${l.alpha * 0.65})`
+                    : `rgba(248, 250, 252, ${l.alpha * 0.45})`;
+                ctx.lineWidth = 1;
+                ctx.moveTo(l.x + 4, l.y - l.size - 4);
+                ctx.lineTo(l.x + 4, l.y - l.size - 18);
+                ctx.stroke();
+
+                l.y += l.speed;
+                if (l.y > height + 30) {
+                    letterDrops[i] = createLetterDrop(false);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+    })();
+
+    // Inicia carregando dados.json
+    loadAppData();
+</script>
+
+</body>
+</html>
