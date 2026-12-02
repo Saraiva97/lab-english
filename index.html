@@ -10,13 +10,10 @@
     <style>
         :root {
             --bg-main: #070913;
-            --bg-grad-top: #161009;
+            --bg-grad-top: #090c1a;
             --bg-grad-bottom: #05070f;
-            --glow-top: rgba(245, 158, 11, 0.36);
-            --glow-top-mid: rgba(234, 88, 12, 0.15);
-            --glow-1: rgba(251, 191, 36, 0.18);
+            --glow-1: rgba(245, 158, 11, 0.13);
             --glow-2: rgba(251, 114, 153, 0.10);
-            --title-grad-end: #fde68a;
             --accent-1: #f59e0b;
             --accent-2: #ea580c;
             --accent-soft: rgba(245, 158, 11, 0.35);
@@ -37,13 +34,10 @@
 
         /* TEMAS DINÂMICOS POR MÓDULO */
         html[data-theme="games"] {
-            --bg-grad-top: #1b1107;
+            --bg-grad-top: #150e07;
             --bg-grad-bottom: #07060a;
-            --glow-top: rgba(245, 158, 11, 0.40);
-            --glow-top-mid: rgba(234, 88, 12, 0.18);
             --glow-1: rgba(245, 158, 11, 0.24);
             --glow-2: rgba(234, 88, 12, 0.18);
-            --title-grad-end: #fde68a;
             --accent-1: #f59e0b;
             --accent-2: #ea580c;
             --accent-soft: rgba(245, 158, 11, 0.45);
@@ -52,11 +46,8 @@
         html[data-theme="videos"] {
             --bg-grad-top: #1d0710;
             --bg-grad-bottom: #0d060d;
-            --glow-top: rgba(255, 30, 30, 0.30);
-            --glow-top-mid: rgba(251, 114, 153, 0.15);
             --glow-1: rgba(255, 30, 30, 0.24);
             --glow-2: rgba(251, 114, 153, 0.24);
-            --title-grad-end: #fecdd3;
             --accent-1: #ff1e1e;
             --accent-2: #fb7299;
             --accent-soft: rgba(251, 114, 153, 0.45);
@@ -65,11 +56,8 @@
         html[data-theme="library"] {
             --bg-grad-top: #061814;
             --bg-grad-bottom: #040b0c;
-            --glow-top: rgba(16, 185, 129, 0.30);
-            --glow-top-mid: rgba(13, 148, 136, 0.14);
             --glow-1: rgba(16, 185, 129, 0.24);
             --glow-2: rgba(13, 148, 136, 0.18);
-            --title-grad-end: #a7f3d0;
             --accent-1: #10b981;
             --accent-2: #0d9488;
             --accent-soft: rgba(16, 185, 129, 0.45);
@@ -91,8 +79,7 @@
             min-height: 100vh;
             background-color: var(--bg-main);
             background-image:
-                radial-gradient(ellipse 92% 40% at 50% 0%, var(--glow-top) 0%, var(--glow-top-mid) 44%, transparent 74%),
-                radial-gradient(circle at 16% 16%, var(--glow-1) 0%, transparent 45%),
+                radial-gradient(circle at 16% 12%, var(--glow-1) 0%, transparent 45%),
                 radial-gradient(circle at 84% 84%, var(--glow-2) 0%, transparent 48%),
                 linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-bottom) 100%);
             color: var(--text-primary);
@@ -101,7 +88,7 @@
             align-items: center;
             padding: 38px 16px 40px 16px;
             position: relative;
-            overflow-x: clip;
+            overflow-x: hidden;
             transition: background 0.45s ease;
         }
 
@@ -480,9 +467,7 @@
             font-weight: 700;
             letter-spacing: -1px;
             line-height: 1.15;
-            background: linear-gradient(180deg, #ffffff 35%, var(--title-grad-end) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff;
             margin-bottom: 10px;
         }
 
@@ -491,15 +476,7 @@
             font-size: 15.5px;
             max-width: 480px;
             line-height: 1.45;
-            margin-bottom: 0;
-        }
-
-        .sticky-nav-wrap {
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            margin-top: -10px;
-            z-index: 40;
+            margin-bottom: 22px;
         }
 
         .category-switch {
@@ -751,10 +728,6 @@
             white-space: nowrap;
             box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
             flex-shrink: 0;
-        }
-
-        .mobile-chevron {
-            display: none;
         }
 
         /* ================= 2. CARROSSEL AUTOMÁTICO DE CANAIS (VELOCIDADE CONSTANTE) ================= */
@@ -1070,149 +1043,30 @@
 
         /* ================= RESPONSIVIDADE ================= */
         @media (max-width: 1380px) {
-            .container { order: 1; }
             .top-right-dock {
-                order: 2;
                 position: static;
                 width: 100%;
                 max-width: 920px;
                 display: grid;
                 grid-template-columns: repeat(3, 1fr);
-                margin-top: 26px;
-                margin-bottom: 0;
+                margin-bottom: 18px;
             }
         }
 
         @media (max-width: 760px) {
-            body { padding: 22px 14px 32px 14px; }
-            .container { gap: 20px; }
-            .top-right-dock {
-                grid-template-columns: 1fr;
-                margin-top: 22px;
-            }
-
-            .header h1 { font-size: 27px; margin-bottom: 6px; }
-            .header p { font-size: 13.5px; }
-
-            /* Barra de filtros fixa ao rolar (Sticky) */
-            .sticky-nav-wrap {
-                position: sticky;
-                top: 10px;
-                margin-top: -4px;
-            }
-            .category-switch {
-                flex-wrap: nowrap;
-                width: 100%;
-                justify-content: space-between;
-                padding: 4px;
-                background: rgba(11, 15, 29, 0.92);
-                border-color: rgba(255, 255, 255, 0.14);
-                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-            }
-            .cat-btn {
-                flex: 1;
-                padding: 8px 6px;
-                font-size: 12px;
-                text-align: center;
-                white-space: nowrap;
-            }
-
-            /* Expressão do dia mais enxuta */
+            body { padding-top: 20px; }
+            .top-right-dock { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+            .module-block { padding: 18px 16px; }
+            .games-grid { grid-template-columns: 1fr; }
+            .library-card,
             .daily-card {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 10px;
-                padding: 13px 15px;
             }
-            .daily-expr { font-size: 16px; }
-            .daily-btn { text-align: center; width: 100%; padding: 7px 12px; }
-
-            /* Ocultar textos secundários no mobile */
-            .module-sub,
-            .carousel-hint {
-                display: none;
-            }
-
-            .module-block { padding: 16px 14px; border-radius: 22px; }
-            .module-header { margin-bottom: 12px; padding-bottom: 10px; }
-
-            /* Cards de jogos em lista compacta moderna (estilo app) */
-            .games-grid {
-                grid-template-columns: 1fr;
-                gap: 9px;
-            }
-            .game-card {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-                padding: 11px 13px;
-                border-radius: 16px;
-                background: linear-gradient(135deg, rgba(25, 31, 58, 0.92), rgba(12, 16, 32, 0.96));
-                box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.75);
-            }
-            .game-card:active {
-                transform: scale(0.985);
-                border-color: #fbbf24;
-            }
-            .card-top {
-                align-items: center;
-                gap: 12px;
-                flex: 1;
-                min-width: 0;
-            }
-            .game-icon {
-                width: 42px;
-                height: 42px;
-                border-radius: 12px;
-                font-size: 20px;
-            }
-            .game-info {
-                flex: 1;
-                min-width: 0;
-            }
-            .game-info h2 {
-                font-size: 14.5px;
-                margin-bottom: 2px;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-            .game-info p {
-                font-size: 11.8px;
-                line-height: 1.3;
-                display: -webkit-box;
-                -webkit-line-clamp: 1;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-            .card-bottom {
-                display: none;
-            }
-            .mobile-chevron {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 28px;
-                height: 28px;
-                border-radius: 9px;
-                background: rgba(245, 158, 11, 0.14);
-                border: 1px solid rgba(245, 158, 11, 0.28);
-                color: #fbbf24;
-                font-size: 18px;
-                font-weight: 700;
-                line-height: 1;
-                flex-shrink: 0;
-            }
-
-            .library-card {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 18px 16px;
-                gap: 14px;
-            }
-            .library-left { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .library-card .play-cta { text-align: center; width: 100%; }
+            .library-left { flex-direction: column; align-items: flex-start; }
+            .library-card .play-cta,
+            .daily-btn { text-align: center; width: 100%; }
         }
     </style>
 </head>
@@ -1266,17 +1120,14 @@
         <div class="brand-pill" id="brandPill">🇧🇷 → 🇬🇧 <span>Saraiva Company</span> • English Lab</div>
         <h1 id="siteTitle">Hub de Estudos de Inglês</h1>
         <p id="siteSubtitle">Jogos, leitura e vídeos para praticar inglês direto no navegador.</p>
-    </header>
 
-    <!-- BARRA DE FILTROS (STICKY NO CELULAR) -->
-    <nav class="sticky-nav-wrap" aria-label="Filtrar módulos">
         <div class="category-switch">
             <button class="cat-btn active" data-cat="all" onclick="switchModule('all', this)">Todos</button>
             <button class="cat-btn" data-cat="games" onclick="switchModule('games', this)">🎮 Jogos</button>
             <button class="cat-btn" data-cat="videos" onclick="switchModule('videos', this)">📺 Canais</button>
             <button class="cat-btn" data-cat="library" onclick="switchModule('library', this)">📚 Livros</button>
         </div>
-    </nav>
+    </header>
 
     <!-- EXPRESSÃO DO DIA -->
     <section class="daily-card">
@@ -1420,7 +1271,7 @@
         renderSupportTools();
         initDailyExpression();
         startCommentCarousel();
-        initFlipCounter(s.counterApiNamespace, s.counterApiKey);
+        initFlipCounter();
     }
 
     /* ================= RENDERIZAÇÃO DOS MÓDULOS ================= */
@@ -1442,7 +1293,6 @@
                     </div>
                     <div class="play-cta">▶ Jogar</div>
                 </div>
-                <div class="mobile-chevron" aria-hidden="true">›</div>
             </a>
         `).join('');
     }
@@ -1490,11 +1340,9 @@
         while (repeated.length < 4) repeated = repeated.concat(filtered);
         const halfHtml = buildCards(repeated);
 
-        // Velocidade adaptada: mais ágil no celular, bem suave no PC
-        const isMobileView = window.innerWidth <= 760;
-        const SECONDS_PER_CARD = isMobileView ? 5.5 : 13;
-        const minDuration = isMobileView ? 18 : 44;
-        const durationSec = Math.max(minDuration, Math.round(repeated.length * SECONDS_PER_CARD));
+        // Velocidade bem suave e constante independente da quantidade de canais
+        const SECONDS_PER_CARD = 13;
+        const durationSec = Math.max(44, Math.round(repeated.length * SECONDS_PER_CARD));
 
         // Reinicia animação de forma limpa ao trocar de filtro
         track.style.animation = 'none';
@@ -1509,15 +1357,6 @@
         btn.classList.add('active');
         renderChannels(plat);
     }
-
-    let lastMobileBreakpoint = window.innerWidth <= 760;
-    window.addEventListener('resize', () => {
-        const nowMobile = window.innerWidth <= 760;
-        if (nowMobile !== lastMobileBreakpoint) {
-            lastMobileBreakpoint = nowMobile;
-            renderChannels(activeChannelPlatform);
-        }
-    });
 
     function renderLibrary() {
         const l = APP_DATA.livros;
@@ -1592,9 +1431,12 @@
         renderDailyExpression();
     }
 
+    /* ================= INTEGRAÇÃO GOOGLE SHEETS (CONTADOR + COMENTÁRIOS) ================= */
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbzXHxyckJOeBgeqHiMftnhaOR1wKhCFyxKqI4U9IHiPoEDTPAti1awkhlfhfcJBytNB/exec";
+
     /* ================= CONTADOR ANALÓGICO + COMPARTILHAR ================= */
     let counterInitialized = false;
-    function initFlipCounter(namespace = 'saraiva97-english-lab', key = 'visits') {
+    function initFlipCounter() {
         if (counterInitialized) return;
         counterInitialized = true;
 
@@ -1650,14 +1492,26 @@
             });
         }
 
-        fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/up`)
+        const pagina = encodeURIComponent(window.location.pathname || "/");
+        const origem = encodeURIComponent(document.referrer || "Acesso direto");
+        const dispositivo = encodeURIComponent(navigator.userAgent);
+        const urlVisita = `${GOOGLE_SHEETS_API_URL}?acao=visita&pagina=${pagina}&origem=${origem}&dispositivo=${dispositivo}`;
+
+        fetch(urlVisita)
             .then(res => {
                 if (!res.ok) throw new Error();
                 return res.json();
             })
             .then(data => {
-                modeTag.textContent = 'GLOBAL';
-                setTimeout(() => animateToNumber(Number(data.count) || 1), 220);
+                modeTag.textContent = 'SHEETS';
+                const total = Number(data.totalAcessos) || 1;
+                setTimeout(() => animateToNumber(total), 220);
+
+                if (Array.isArray(data.comentariosAprovados)) {
+                    approvedSheetComments = data.comentariosAprovados;
+                    commentIdx = 0;
+                    startCommentCarousel();
+                }
             })
             .catch(() => {
                 const storageKey = 'saraiva_english_lab_visits';
@@ -1688,17 +1542,20 @@
         }
     }
 
-    /* ================= CARROSSEL VERTICAL DE COMENTÁRIOS (SEM SOBREPOSIÇÃO) ================= */
-    const COMMENTS_KEY = 'saraiva_english_lab_comments';
+    /* ================= CARROSSEL VERTICAL DE COMENTÁRIOS (MODERAÇÃO VIA GOOGLE SHEETS) ================= */
+    let approvedSheetComments = null;
     let commentIdx = 0;
     let commentTimer = null;
     let isHoveringComments = false;
     let isTransitioningComment = false;
 
     function getComments() {
-        const saved = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]');
-        const initial = APP_DATA.comentariosIniciais || [];
-        return [...saved, ...initial];
+        if (approvedSheetComments !== null) {
+            return approvedSheetComments.length
+                ? approvedSheetComments
+                : [{ name: "English Lab", badge: "💬", text: "Nenhum recado aprovado ainda. Seja o primeiro!" }];
+        }
+        return APP_DATA.comentariosIniciais || [];
     }
 
     function showCommentSlide(index, animateExit = true) {
@@ -1707,7 +1564,6 @@
         if (!list.length) return;
         const item = list[index % list.length];
 
-        // Remove imediatamente quaisquer slides antigos ou presos
         if (!animateExit) {
             viewport.innerHTML = '';
         } else {
@@ -1720,7 +1576,6 @@
                     if (prev.parentNode) prev.remove();
                 }, 460);
             });
-            // Remove também qualquer slide órfão que não esteja saindo
             viewport.querySelectorAll('.v-comment-slide:not(.exiting)').forEach(el => el.remove());
         }
 
@@ -1736,7 +1591,6 @@
         viewport.appendChild(slide);
 
         isTransitioningComment = true;
-        // Força reflow para garantir a transição suave de cima para baixo
         void slide.offsetHeight;
         slide.classList.add('active');
 
@@ -1757,7 +1611,6 @@
         }, 4200);
     }
 
-    // Garante limpeza ao retornar para a aba do navegador
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
             showCommentSlide(commentIdx, false);
@@ -1777,16 +1630,21 @@
         const badge = document.getElementById('cBadge').value;
         if (!name || !text) return;
 
-        const saved = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]');
-        saved.unshift({ name, badge, text });
-        localStorage.setItem(COMMENTS_KEY, JSON.stringify(saved));
+        // Envia o comentário para a aba "Comentarios" da planilha com status "Pendente"
+        const urlComentario = `${GOOGLE_SHEETS_API_URL}?acao=comentar&nome=${encodeURIComponent(name)}&badge=${encodeURIComponent(badge)}&comentario=${encodeURIComponent(text)}`;
+        fetch(urlComentario, { mode: 'no-cors' }).catch(() => {});
 
         document.getElementById('cName').value = '';
         document.getElementById('cText').value = '';
         closeCommentModal();
 
-        commentIdx = 0;
-        startCommentCarousel();
+        // Aviso discreto no botão de adicionar comentário
+        const addBtn = document.querySelector('.v-add-line-btn span');
+        if (addBtn) {
+            const original = addBtn.textContent;
+            addBtn.textContent = '✓ Enviado para aprovação!';
+            setTimeout(() => addBtn.textContent = original, 3500);
+        }
     }
 
     /* ================= CANVAS DE CHUVA ADAPTADO AO TEMA ================= */
